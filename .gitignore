@@ -1,0 +1,19 @@
+# DREAMT is restricted-access (PhysioNet data use agreement). Never commit it.
+data/*
+!data/README.md
+
+# Outputs
+outputs/
+*.ckpt
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/

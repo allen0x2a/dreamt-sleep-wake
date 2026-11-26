@@ -1,0 +1,5 @@
+# Force LF line endings so files edited on Windows behave inside the Linux container.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.mp4 binary

@@ -1,0 +1,30 @@
+{
+  "name": "DREAMT Sleep/Wake (PyHealth)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "DREAMT_ROOT": "${containerWorkspaceFolder}/data/dreamt"
+  },
+  "postCreateCommand": "pip install --user --no-deps -e ./PyHealth && python -c \"import pyhealth, torch; print('pyhealth OK | torch', torch.__version__)\"",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "ms-python.flake8"
+      ],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.cwd": "${containerWorkspaceFolder}/PyHealth",
+        "python.testing.pytestArgs": ["tests/core"],
+        "black-formatter.args": ["--line-length", "88"],
+        "flake8.args": ["--max-line-length", "88"],
+        "editor.rulers": [88],
+        "files.eol": "\n"
+      }
+    }
+  }
+}
